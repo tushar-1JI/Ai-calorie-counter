@@ -1,0 +1,355 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   GLOBAL RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--theme-gradient-from, #0f172a);
+  color: var(--theme-font-color, #f0f9ff);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================
+   CSS VARIABLES (set by JS theme system)
+   ============================================================ */
+:root {
+  --theme-gradient-from: #0f172a;
+  --theme-gradient-to: #1e1b4b;
+  --theme-accent: #22d3ee;
+  --theme-accent-glow: rgba(34, 211, 238, 0.4);
+  --theme-font-color: #e0f2fe;
+  --theme-card-bg: rgba(15, 23, 42, 0.7);
+  --theme-card-border: rgba(34, 211, 238, 0.2);
+  --theme-nav-bg: rgba(2, 6, 23, 0.97);
+  --max-w: 430px;
+}
+
+/* ============================================================
+   THEME TRANSITION
+   ============================================================ */
+.theme-transition {
+  transition: background 1.5s ease, color 1.5s ease;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--theme-accent);
+  border-radius: 9999px;
+  opacity: 0.5;
+}
+
+/* ============================================================
+   GLASS CARD
+   ============================================================ */
+.glass {
+  background: var(--theme-card-bg);
+  border: 1px solid var(--theme-card-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-strong {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--theme-card-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ============================================================
+   ACCENT UTILITIES
+   ============================================================ */
+.accent-text { color: var(--theme-accent); }
+.accent-bg { background: var(--theme-accent); }
+.accent-border { border-color: var(--theme-accent); }
+.accent-glow {
+  box-shadow: 0 0 20px var(--theme-accent-glow), 0 0 40px var(--theme-accent-glow);
+}
+
+/* ============================================================
+   RING PROGRESS (SVG-based circles)
+   ============================================================ */
+.ring-progress {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* ============================================================
+   GRADIENT TEXT
+   ============================================================ */
+.gradient-text {
+  background: linear-gradient(135deg, var(--theme-accent), white);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============================================================
+   SHIMMER LOADING
+   ============================================================ */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.05) 0%,
+    rgba(255,255,255,0.15) 50%,
+    rgba(255,255,255,0.05) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ============================================================
+   BOTTOM NAV SAFE AREA
+   ============================================================ */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ============================================================
+   CUSTOM ANIMATIONS
+   ============================================================ */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pulseRing {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes popIn {
+  0% { transform: scale(0.7); opacity: 0; }
+  80% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes bounceY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-pulse-ring { animation: pulseRing 1.5s ease-out infinite; }
+.animate-slide-up { animation: slideUp 0.4s ease-out forwards; }
+.animate-pop-in { animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+.animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+.animate-bounce-y { animation: bounceY 2s ease-in-out infinite; }
+
+/* ============================================================
+   PARTICLE CANVAS
+   ============================================================ */
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================================
+   APP LAYOUT
+   ============================================================ */
+.app-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--max-w);
+  height: 100dvh;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.app-bg {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(160deg, var(--theme-gradient-from) 0%, var(--theme-gradient-to) 100%);
+  transition: background 1.5s ease;
+  z-index: -1;
+}
+
+.page-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: var(--max-w);
+  max-height: 90dvh;
+  overflow-y: auto;
+  border-radius: 24px 24px 0 0;
+  animation: slideUp 0.35s ease-out;
+}
+
+/* ============================================================
+   INPUT STYLES
+   ============================================================ */
+.input-glass {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  color: inherit;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.input-glass:focus {
+  border-color: var(--theme-accent);
+  background: rgba(255,255,255,0.12);
+}
+.input-glass::placeholder {
+  color: rgba(255,255,255,0.35);
+}
+
+/* ============================================================
+   BUTTON STYLES
+   ============================================================ */
+.btn-accent {
+  background: var(--theme-accent);
+  color: #000;
+  font-weight: 700;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+.btn-accent:active { transform: scale(0.96); }
+.btn-accent:hover {
+  box-shadow: 0 0 20px var(--theme-accent-glow);
+  opacity: 0.9;
+}
+
+.btn-ghost {
+  background: rgba(255,255,255,0.08);
+  color: inherit;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-ghost:active { transform: scale(0.96); }
+.btn-ghost:hover { background: rgba(255,255,255,0.15); }
+
+/* ============================================================
+   CALORIE RING
+   ============================================================ */
+.calorie-ring-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.calorie-ring-wrap svg { position: absolute; inset: 0; }
+
+/* ============================================================
+   MACRO BARS
+   ============================================================ */
+.macro-bar-track {
+  background: rgba(255,255,255,0.1);
+  border-radius: 9999px;
+  overflow: hidden;
+  height: 6px;
+}
+.macro-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================
+   STREAK FLAME ANIMATION
+   ============================================================ */
+@keyframes flameFlicker {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  25% { transform: scaleY(1.1) scaleX(0.95); }
+  75% { transform: scaleY(0.9) scaleX(1.05); }
+}
+.flame-icon { animation: flameFlicker 0.8s ease-in-out infinite; display: inline-block; }
+
+/* ============================================================
+   NAV BAR
+   ============================================================ */
+.nav-tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 0;
+  flex: 1;
+  cursor: pointer;
+  transition: color 0.2s;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.45);
+  font-size: 10px;
+  font-weight: 500;
+}
+.nav-tab-btn.active { color: var(--theme-accent); }
+.nav-tab-btn svg { width: 22px; height: 22px; }
+
+/* ============================================================
+   FOOD CARD
+   ============================================================ */
+.food-entry-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  transition: background 0.2s;
+}
+.food-entry-card:active { background: rgba(255,255,255,0.1); }
